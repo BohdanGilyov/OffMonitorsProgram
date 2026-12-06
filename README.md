@@ -14,3 +14,4 @@ If you downloaded the project ZIP, extract it and run `bin/OffMonitors.exe` on 6
 | 2 | `Ctrl + ]` | Toggle monitor 2 |
 | 3 or more | `Ctrl + Alt + 1` through `Ctrl + Alt + 9` | Toggle the corresponding monitor, using the top number row |
 | Any | `Ctrl + \` | Restore every display |
+| Any | `Ctrl + Alt + F8` | Orangutan-Keybind |

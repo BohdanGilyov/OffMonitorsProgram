@@ -3,10 +3,12 @@
 #include <strsafe.h>
 #include "screens.h"
 
-enum { FIRST_SCREEN = 1, RESTORE_ALL = 20, EXIT_APP, TRAY_ID = 1, TRAY_EVENT = WM_APP + 1 };
+enum { FIRST_SCREEN = 1, RESTORE_ALL = 20, EXIT_APP, OPEN_URL, TRAY_ID = 1, TRAY_EVENT = WM_APP + 1 };
 static const wchar_t app_name[] = L"OffMonitors";
+static const wchar_t project_url[] = L"https://myblog-john.neocities.org/orangutang";
 static BOOL shortcuts[MAX_SCREENS];
 static BOOL restore_shortcut;
+static BOOL url_shortcut;
 static int screen_count;
 static UINT taskbar_created;
 
@@ -52,10 +54,19 @@ static BOOL tray_icon(HWND owner, DWORD action)
     return Shell_NotifyIconW(action, &icon);
 }
 
+static void open_project_page(HWND owner)
+{
+    HINSTANCE result = ShellExecuteW(owner, L"open", project_url, NULL, NULL, SW_SHOWNORMAL);
+    if ((INT_PTR)result <= 32)
+        MessageBoxW(owner, L"Could not open the project page.", app_name, MB_ICONERROR);
+}
+
 static void run_command(HWND owner, UINT id)
 {
     if (id == RESTORE_ALL) {
         screens_restore();
+    } else if (id == OPEN_URL) {
+        open_project_page(owner);
     } else if (id == EXIT_APP) {
         DestroyWindow(owner);
     } else if (id >= FIRST_SCREEN && id < (UINT)(FIRST_SCREEN + screen_count)) {
@@ -87,6 +98,8 @@ static void show_menu(HWND owner)
     AppendMenuW(menu, MF_SEPARATOR, 0, NULL);
     AppendMenuW(menu, MF_STRING, RESTORE_ALL, restore_shortcut ?
         L"Restore all\tCtrl+\\" : L"Restore all\tCtrl+\\ (unavailable)");
+    AppendMenuW(menu, MF_STRING, OPEN_URL, url_shortcut ?
+        L"Open project page\tCtrl+Alt+F8" : L"Open project page\tCtrl+Alt+F8 (unavailable)");
     AppendMenuW(menu, MF_STRING, EXIT_APP, L"Exit");
     POINT point;
     if (GetCursorPos(&point)) {
@@ -121,6 +134,8 @@ static LRESULT CALLBACK controller_proc(HWND owner, UINT msg, WPARAM wp, LPARAM 
         remove_hotkeys(owner);
         if (restore_shortcut)
             UnregisterHotKey(owner, RESTORE_ALL);
+        if (url_shortcut)
+            UnregisterHotKey(owner, OPEN_URL);
         tray_icon(owner, NIM_DELETE);
         PostQuitMessage(0);
         return 0;
@@ -168,6 +183,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args, int show)
         return 1;
     }
     restore_shortcut = RegisterHotKey(owner, RESTORE_ALL, MOD_CONTROL | MOD_NOREPEAT, VK_OEM_5);
+    url_shortcut = RegisterHotKey(owner, OPEN_URL,
+        MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, VK_F8);
     refresh_displays(owner);
 
     MSG msg;
