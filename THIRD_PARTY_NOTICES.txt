@@ -1,0 +1,27 @@
+THIRD-PARTY NOTICES — Off Monitors Desktop
+
+Off Monitors Desktop is licensed under the MIT License; see LICENSE.
+The following notices refer to third-party toolchain runtime components,
+not to a change in the application's own license.
+
+The executable was built with xPack MinGW-w64 GCC 15.2.0.
+The corresponding published xPack toolchain uses MinGW-w64 13.0.0.
+
+MinGW-w64 runtime
+Project: https://www.mingw-w64.org/
+Source: https://github.com/mingw-w64/mingw-w64/tree/v13.0.0
+See ThirdPartyLicenses/MinGW-w64-runtime.txt for upstream copyright and
+license notices applicable to runtime components.
+
+GNU GCC runtime
+Project: https://gcc.gnu.org/
+Source: https://github.com/gcc-mirror/gcc/tree/releases/gcc-15.2.0
+GCC runtime portions covered by the GCC Runtime Library Exception are
+licensed under GPLv3 (or later, as specified by their copyright holders)
+with the GCC Runtime Library Exception 3.1.
+See ThirdPartyLicenses/GCC-GPL-3.0.txt and
+ThirdPartyLicenses/GCC-Runtime-Exception-3.1.txt.
+
+Toolchain distribution: https://github.com/xpack-dev-tools/mingw-w64-gcc-xpack
+Windows system DLLs are supplied by Windows and are not redistributed here.
+The compiler and toolchain executables are not distributed with this app.
